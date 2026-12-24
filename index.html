@@ -716,6 +716,94 @@
 
   .save-session:active { transform: scale(0.99); }
 
+  .feel-card {
+    margin-top: 16px;
+    padding: 12px 14px 14px;
+    border-radius: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .feel-kicker {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-2);
+  }
+
+  .feel-label {
+    margin: 12px 0 6px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+
+  .feel-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .feel-btn {
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 6px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .feel-btn[aria-pressed="true"] {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
+  .feel-btn.is-mild[aria-pressed="true"] {
+    background: #c9841a;
+    border-color: #ffb03a;
+    color: #1a1008;
+    box-shadow: inset 0 0 0 2px #ffd48a;
+  }
+
+  .feel-btn.is-alert[aria-pressed="true"] {
+    background: #b42318;
+    border-color: #ff6b5a;
+    color: #fff7f2;
+    box-shadow: inset 0 0 0 2px #ffb4aa;
+  }
+
+  .feel-note {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #2c241c;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .feel-note::placeholder {
+    color: #8d7353;
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  .feel-note:focus {
+    border-color: var(--amber);
+    background: #33291f;
+  }
+
   .tools { margin-top: 8px; }
 
   .history h2 { margin-top: 0; }
@@ -764,6 +852,81 @@
     color: var(--soft);
     line-height: 1.3;
   }
+
+  .hist-feel {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--soft);
+  }
+
+  .hist-item.has-shoulder-mild {
+    border-color: rgba(255, 176, 58, 0.7);
+    box-shadow: inset 4px 0 0 #ffb03a;
+  }
+
+  .hist-item.has-shoulder-alert {
+    border-color: rgba(255, 107, 90, 0.75);
+    box-shadow: inset 4px 0 0 #ff6b5a;
+  }
+
+  .hist-feel.is-mild { color: #ffd48a; }
+  .hist-feel.is-alert { color: #ffb4aa; }
+
+  .session-feel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .session-feel.is-mild {
+    border-color: rgba(255, 176, 58, 0.7);
+    background: rgba(255, 176, 58, 0.1);
+  }
+
+  .session-feel.is-alert {
+    border-color: rgba(255, 107, 90, 0.75);
+    background: rgba(180, 35, 24, 0.18);
+  }
+
+  .session-feel p { margin: 0; }
+  .session-feel p + p { margin-top: 6px; }
+
+  .copy-summary {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 14px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--amber);
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+  }
+
+  .copy-summary:active { transform: scale(0.99); }
+
+  .copy-fallback {
+    display: block;
+    width: 100%;
+    min-height: 180px;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: #2c241c;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: vertical;
+  }
+
+  .copy-fallback[hidden] { display: none; }
 
   .field-label {
     display: block;
@@ -868,6 +1031,7 @@
     .reset:not(:disabled):hover { border-color: var(--amber-2); }
     .view-btn:not([aria-pressed="true"]):hover { border-color: var(--amber-2); }
     .hist-item:hover { border-color: var(--amber); }
+    .feel-btn:not([aria-pressed="true"]):hover { border-color: var(--amber-2); }
   }
 
   @media (max-width: 359px) {
@@ -876,6 +1040,7 @@
     h1 { font-size: 34px; }
     h2 { font-size: 26px; }
     .ex { font-size: 17px; }
+    .feel-btn { font-size: 12px; padding: 8px 4px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1379,8 +1544,226 @@
     }
   }
 
+  var FEEL_OPTIONS = [
+    { id: "suelto", label: "Suelto" },
+    { id: "justo", label: "Justo" },
+    { id: "limite", label: "Al límite" }
+  ];
+  var SHOULDER_OPTIONS = [
+    { id: "sin", label: "Sin molestia" },
+    { id: "leve", label: "Molestia leve", tone: "mild" },
+    { id: "aviso", label: "Aviso", tone: "alert" }
+  ];
+  var NOTE_MAX = 160;
+
+  function feelLabel(id) {
+    for (var i = 0; i < FEEL_OPTIONS.length; i++) {
+      if (FEEL_OPTIONS[i].id === id) return FEEL_OPTIONS[i].label;
+    }
+    return "";
+  }
+
+  function shoulderLabel(id) {
+    for (var i = 0; i < SHOULDER_OPTIONS.length; i++) {
+      if (SHOULDER_OPTIONS[i].id === id) return SHOULDER_OPTIONS[i].label;
+    }
+    return "";
+  }
+
+  function sanitizeFeel(value) {
+    var text = typeof value === "string" ? value.replace(/\s+/g, " ").trim().toLowerCase() : "";
+    if (text === "al límite" || text === "al limite") return "limite";
+    if (text === "suelto" || text === "justo" || text === "limite") return text;
+    return "";
+  }
+
+  function sanitizeShoulders(value) {
+    var text = typeof value === "string" ? value.replace(/\s+/g, " ").trim().toLowerCase() : "";
+    if (text === "sin molestia" || text === "sin") return "sin";
+    if (text === "molestia leve" || text === "leve") return "leve";
+    if (text === "aviso") return "aviso";
+    return "";
+  }
+
+  function sanitizeNote(value) {
+    return clip(typeof value === "string" ? value : "", NOTE_MAX);
+  }
+
+  function emptyFeel() {
+    return { feel: "", shoulders: "", note: "" };
+  }
+
+  function feelFromSession(session) {
+    if (!session) return emptyFeel();
+    return {
+      feel: sanitizeFeel(session.feel),
+      shoulders: sanitizeShoulders(session.shoulders),
+      note: sanitizeNote(session.note)
+    };
+  }
+
+  function dayHasFeelKeys(day) {
+    if (!day || typeof day !== "object") return false;
+    return day._feelTouched === true
+      || Object.prototype.hasOwnProperty.call(day, "_feel")
+      || Object.prototype.hasOwnProperty.call(day, "_shoulders")
+      || Object.prototype.hasOwnProperty.call(day, "_note");
+  }
+
+  function readFeel(ymd) {
+    var day = rawDay(ymd);
+    if (dayHasFeelKeys(day)) {
+      return {
+        feel: sanitizeFeel(day._feel),
+        shoulders: sanitizeShoulders(day._shoulders),
+        note: sanitizeNote(day._note)
+      };
+    }
+    return feelFromSession(sessionForDate(ymd));
+  }
+
+  function writeFeel(ymd, state) {
+    var all = readStore();
+    if (!all[ymd] || typeof all[ymd] !== "object" || Array.isArray(all[ymd])) all[ymd] = {};
+    all[ymd]._feelTouched = true;
+    var feel = sanitizeFeel(state && state.feel);
+    var shoulders = sanitizeShoulders(state && state.shoulders);
+    var note = sanitizeNote(state && state.note);
+    if (feel) all[ymd]._feel = feel;
+    else delete all[ymd]._feel;
+    if (shoulders) all[ymd]._shoulders = shoulders;
+    else delete all[ymd]._shoulders;
+    if (note) all[ymd]._note = note;
+    else delete all[ymd]._note;
+    writeStore();
+  }
+
+  function currentFeelFromPanel() {
+    var feelBtn = panel.querySelector("[data-feel][aria-pressed='true']");
+    var shoulderBtn = panel.querySelector("[data-shoulders][aria-pressed='true']");
+    var noteInput = panel.querySelector("input[data-feel-note]");
+    return {
+      feel: feelBtn ? sanitizeFeel(feelBtn.getAttribute("data-feel")) : "",
+      shoulders: shoulderBtn ? sanitizeShoulders(shoulderBtn.getAttribute("data-shoulders")) : "",
+      note: noteInput ? sanitizeNote(noteInput.value) : ""
+    };
+  }
+
+  function persistFeelFromPanel() {
+    if (!panel.querySelector("[data-feel-card]")) return;
+    writeFeel(selected, currentFeelFromPanel());
+    paintChrome();
+  }
+
+  function paintFeelButtons(state) {
+    var next = state || currentFeelFromPanel();
+    var feelButtons = panel.querySelectorAll("[data-feel]");
+    for (var i = 0; i < feelButtons.length; i++) {
+      var feelOn = feelButtons[i].getAttribute("data-feel") === next.feel;
+      feelButtons[i].setAttribute("aria-pressed", feelOn ? "true" : "false");
+    }
+    var shoulderButtons = panel.querySelectorAll("[data-shoulders]");
+    for (var s = 0; s < shoulderButtons.length; s++) {
+      var shoulderOn = shoulderButtons[s].getAttribute("data-shoulders") === next.shoulders;
+      shoulderButtons[s].setAttribute("aria-pressed", shoulderOn ? "true" : "false");
+    }
+  }
+
+  function onFeelToggle(kind, value) {
+    var state = currentFeelFromPanel();
+    if (kind === "feel") state.feel = state.feel === value ? "" : value;
+    else state.shoulders = state.shoulders === value ? "" : value;
+    writeFeel(selected, state);
+    paintFeelButtons(state);
+    paintChrome();
+  }
+
+  function renderFeelCard(ymd) {
+    var state = readFeel(ymd);
+    var card = el("div", { class: "feel-card", "data-feel-card": "1" });
+    card.appendChild(el("p", { class: "feel-kicker", text: "Cómo ha ido · opcional" }));
+
+    card.appendChild(el("p", { class: "feel-label", text: "Sensación" }));
+    var feelRow = el("div", { class: "feel-row", role: "group", "aria-label": "Sensación o dureza" });
+    FEEL_OPTIONS.forEach(function (option) {
+      feelRow.appendChild(el("button", {
+        class: "feel-btn",
+        type: "button",
+        "data-feel": option.id,
+        "aria-pressed": state.feel === option.id ? "true" : "false",
+        text: option.label
+      }));
+    });
+    card.appendChild(feelRow);
+
+    card.appendChild(el("p", { class: "feel-label", text: "Hombros" }));
+    var shoulderRow = el("div", { class: "feel-row", role: "group", "aria-label": "Estado de los hombros" });
+    SHOULDER_OPTIONS.forEach(function (option) {
+      var cls = "feel-btn";
+      if (option.tone === "mild") cls += " is-mild";
+      if (option.tone === "alert") cls += " is-alert";
+      shoulderRow.appendChild(el("button", {
+        class: cls,
+        type: "button",
+        "data-shoulders": option.id,
+        "aria-pressed": state.shoulders === option.id ? "true" : "false",
+        text: option.label
+      }));
+    });
+    card.appendChild(shoulderRow);
+
+    var note = el("input", {
+      class: "feel-note",
+      type: "text",
+      maxlength: String(NOTE_MAX),
+      "data-feel-note": "1",
+      placeholder: "Nota opcional (ej. hombro derecho tirante en press)",
+      "aria-label": "Nota breve opcional"
+    });
+    if (state.note) note.value = state.note;
+    card.appendChild(note);
+    return card;
+  }
+
+  function sessionFeelBits(session) {
+    var bits = [];
+    var feel = sanitizeFeel(session && session.feel);
+    var shoulders = sanitizeShoulders(session && session.shoulders);
+    var note = sanitizeNote(session && session.note);
+    if (feel) bits.push(feelLabel(feel));
+    if (shoulders) bits.push("Hombros: " + shoulderLabel(shoulders));
+    if (note) bits.push(note);
+    return bits;
+  }
+
+  function shoulderTone(session) {
+    var shoulders = sanitizeShoulders(session && session.shoulders);
+    if (shoulders === "aviso") return "alert";
+    if (shoulders === "leve") return "mild";
+    return "";
+  }
+
+  function appendSessionFeel(root, session) {
+    var feel = sanitizeFeel(session && session.feel);
+    var shoulders = sanitizeShoulders(session && session.shoulders);
+    var note = sanitizeNote(session && session.note);
+    if (!feel && !shoulders && !note) return;
+    var tone = shoulderTone(session);
+    var card = el("div", { class: "session-feel" + (tone ? " is-" + tone : "") });
+    if (feel) card.appendChild(el("p", { class: "hist-meta", text: "Sensación: " + feelLabel(feel) }));
+    if (shoulders) {
+      card.appendChild(el("p", {
+        class: "hist-feel" + (tone ? " is-" + tone : ""),
+        text: "Hombros: " + shoulderLabel(shoulders)
+      }));
+    }
+    if (note) card.appendChild(el("p", { class: "lede", text: note }));
+    root.appendChild(card);
+  }
+
   function dayHasData(ymd) {
     var day = rawDay(ymd);
+    if (dayHasFeelKeys(day)) return true;
     var keys = Object.keys(day);
     for (var i = 0; i < keys.length; i++) {
       if (!isMetaKey(keys[i])) return true;
@@ -1634,6 +2017,8 @@
     banner.setAttribute("aria-live", "polite");
     panel.appendChild(banner);
 
+    panel.appendChild(renderFeelCard(ymd));
+
     panel.appendChild(el("button", {
       class: "save-session",
       type: "button",
@@ -1760,6 +2145,16 @@
       paintChrome();
       return;
     }
+    var feelBtn = event.target.closest("[data-feel]");
+    if (feelBtn && panel.contains(feelBtn)) {
+      onFeelToggle("feel", feelBtn.getAttribute("data-feel"));
+      return;
+    }
+    var shoulderBtn = event.target.closest("[data-shoulders]");
+    if (shoulderBtn && panel.contains(shoulderBtn)) {
+      onFeelToggle("shoulders", shoulderBtn.getAttribute("data-shoulders"));
+      return;
+    }
     var saveBtn = event.target.closest("[data-save]");
     if (saveBtn && panel.contains(saveBtn)) {
       onSave(saveBtn);
@@ -1813,9 +2208,22 @@
   panel.addEventListener("change", function (event) {
     var input = event.target.closest("input[data-kg]");
     if (input) commitKgInput(input);
+    var note = event.target.closest("input[data-feel-note]");
+    if (note) persistFeelFromPanel();
+  });
+
+  panel.addEventListener("input", function (event) {
+    var note = event.target.closest("input[data-feel-note]");
+    if (note) persistFeelFromPanel();
   });
 
   panel.addEventListener("keydown", function (event) {
+    var note = event.target.closest("input[data-feel-note]");
+    if (note && event.key === "Enter") {
+      event.preventDefault();
+      note.blur();
+      return;
+    }
     var input = event.target.closest("input[data-kg]");
     if (!input) return;
     if (event.key === "Enter") {
@@ -1984,6 +2392,12 @@
       }
     }
     if (raw.sessionDone === true) session.sessionDone = true;
+    var feel = sanitizeFeel(raw.feel);
+    if (feel) session.feel = feel;
+    var shoulders = sanitizeShoulders(raw.shoulders);
+    if (shoulders) session.shoulders = shoulders;
+    var note = sanitizeNote(raw.note);
+    if (note) session.note = note;
     return session;
   }
 
@@ -2183,6 +2597,10 @@
       session.steps = (day.steps || []).slice();
       session.sessionDone = doneMap.session === true;
     }
+    var feelState = panel.querySelector("[data-feel-card]") ? currentFeelFromPanel() : readFeel(ymd);
+    if (feelState.feel) session.feel = feelState.feel;
+    if (feelState.shoulders) session.shoulders = feelState.shoulders;
+    if (feelState.note) session.note = feelState.note;
     return session;
   }
 
@@ -2230,6 +2648,7 @@
     for (var i = 0; i < inputs.length; i++) {
       if (String(inputs[i].value || "").trim() !== "") commitKgInput(inputs[i]);
     }
+    persistFeelFromPanel();
     var session = buildSession(selected);
     var saved = upsertSession(session);
     btn.classList.remove("is-armed");
@@ -2755,6 +3174,23 @@
         ? (sessions.length + (sessions.length === 1 ? " entreno guardado" : " entrenos guardados"))
         : "Todavía no hay entrenos guardados. Al terminar una sesión, pulsa Guardar entrenamiento."
     }));
+    root.appendChild(el("button", {
+      class: "copy-summary",
+      type: "button",
+      "data-copy-month": "1",
+      text: "Copiar resumen del mes para DorIAn"
+    }));
+    var copyNote = el("p", { class: "backup-note", "data-copy-note": "1", role: "status" });
+    copyNote.hidden = true;
+    root.appendChild(copyNote);
+    var copyFallback = el("textarea", {
+      class: "copy-fallback",
+      "data-copy-fallback": "1",
+      readonly: true,
+      "aria-label": "Resumen de los últimos 30 días para copiar a mano"
+    });
+    copyFallback.hidden = true;
+    root.appendChild(copyFallback);
     if (sessions.length) {
       var list = el("div", { class: "hist-list" });
       sessions.forEach(function (session) {
@@ -2765,6 +3201,16 @@
         var meta = (session.planName || "Plan") + (session.dayLabel ? " · " + session.dayLabel : "");
         meta += " · " + sessionSummary(session);
         btn.appendChild(el("span", { class: "hist-meta", text: meta }));
+        var feelBits = sessionFeelBits(session);
+        if (feelBits.length) {
+          var tone = shoulderTone(session);
+          if (tone === "mild") btn.classList.add("has-shoulder-mild");
+          if (tone === "alert") btn.classList.add("has-shoulder-alert");
+          btn.appendChild(el("span", {
+            class: "hist-feel" + (tone ? " is-" + tone : ""),
+            text: feelBits.join(" · ")
+          }));
+        }
         list.appendChild(btn);
       });
       root.appendChild(list);
@@ -2865,6 +3311,7 @@
     root.appendChild(el("h2", { text: session.title || "Sesión" }));
     var meta = (session.planName || "Plan") + (session.dayLabel ? " · " + session.dayLabel : "");
     root.appendChild(el("p", { class: "lede", text: meta }));
+    appendSessionFeel(root, session);
     if (session.kind === "block") {
       var card = el("div", { class: "block" });
       var steps = session.steps || [];
@@ -2942,7 +3389,243 @@
     });
   }
 
+  function sessionsInLastDays(days) {
+    var end = madridToday();
+    var start = addDays(end, 1 - days);
+    return sortedSessions().filter(function (session) {
+      return session && session.date >= start && session.date <= end;
+    }).sort(function (a, b) {
+      if (a.date === b.date) return String(a.savedAt || "").localeCompare(String(b.savedAt || ""));
+      return a.date < b.date ? -1 : 1;
+    });
+  }
+
+  function exerciseWorkedInSession(session, exerciseId) {
+    var ids = recordIds(exerciseId);
+    var wanted = {};
+    ids.forEach(function (id) { wanted[id] = true; });
+    var found = null;
+    (session.exercises || []).forEach(function (exercise) {
+      if (exercise && wanted[exercise.id]) found = exercise;
+    });
+    if (!found) return null;
+    var sets = found.sets || [];
+    for (var i = 0; i < sets.length; i++) {
+      var set = sets[i];
+      if (!set) continue;
+      if (set.done === true) return found;
+      if (typeof set.kg === "number" && isFinite(set.kg)) return found;
+    }
+    return null;
+  }
+
+  function historyBestKg(exerciseId, keep) {
+    var ids = recordIds(exerciseId);
+    var wanted = {};
+    ids.forEach(function (id) { wanted[id] = true; });
+    var best = null;
+    readHistory().sessions.forEach(function (session) {
+      if (!session || typeof session.date !== "string") return;
+      if (!keep(session.date)) return;
+      (session.exercises || []).forEach(function (exercise) {
+        if (!exercise || !wanted[exercise.id]) return;
+        (exercise.sets || []).forEach(function (set) {
+          if (set && typeof set.kg === "number" && isFinite(set.kg)) best = betterRecord(best, set.kg, session.date);
+        });
+      });
+    });
+    return best;
+  }
+
+  function formatKgDelta(delta) {
+    var abs = Math.abs(delta);
+    var text = formatKg(abs) + " kg";
+    if (delta > 0) return "+" + text;
+    if (delta < 0) return "−" + text;
+    return "estable";
+  }
+
+  function buildMonthSummary() {
+    var end = madridToday();
+    var start = addDays(end, -29);
+    var sessions = sessionsInLastDays(30);
+    var lines = [];
+    lines.push("DorIAn · resumen de los últimos 30 días");
+    lines.push("Del " + formatMedium(start) + " al " + formatMedium(end));
+    lines.push("Entrenos registrados: " + sessions.length);
+    lines.push("");
+    lines.push("Sesiones:");
+    sessions.forEach(function (session) {
+      var line = "- " + formatShortDate(session.date) + " · " + (session.title || "Sesión");
+      var feel = sanitizeFeel(session.feel);
+      var shoulders = sanitizeShoulders(session.shoulders);
+      if (feel) line += " · " + feelLabel(feel);
+      if (shoulders) line += " · Hombros: " + shoulderLabel(shoulders);
+      lines.push(line);
+    });
+
+    var catalog = [];
+    var seen = {};
+    sessions.forEach(function (session) {
+      (session.exercises || []).forEach(function (exercise) {
+        if (!exercise || !exercise.id || seen[exercise.id]) return;
+        if (!exerciseWorkedInSession(session, exercise.id)) return;
+        seen[exercise.id] = true;
+        catalog.push({ id: exercise.id, name: exercise.name || knownExerciseName(exercise.id) || exercise.id });
+      });
+    });
+    catalog.sort(function (a, b) { return a.name.localeCompare(b.name, "es"); });
+
+    lines.push("");
+    lines.push("Ejercicios:");
+    if (!catalog.length) {
+      lines.push("- Ningún ejercicio de fuerza con series o peso en este periodo.");
+    } else {
+      catalog.forEach(function (item) {
+        var worked = [];
+        sessions.forEach(function (session) {
+          var exercise = exerciseWorkedInSession(session, item.id);
+          if (!exercise) return;
+          worked.push({ date: session.date, kg: maxKg(exercise) });
+        });
+        var max = null;
+        worked.forEach(function (row) {
+          if (row.kg != null && (max == null || row.kg > max)) max = row.kg;
+        });
+        var text = "- " + item.name + ": " + worked.length + (worked.length === 1 ? " sesión" : " sesiones");
+        if (max != null) text += " · máx. " + formatKg(max) + " kg";
+        var withKg = worked.filter(function (row) { return row.kg != null; });
+        if (withKg.length >= 2) {
+          var first = withKg[0].kg;
+          var last = withKg[withKg.length - 1].kg;
+          if (last !== first) text += " · " + formatKgDelta(last - first) + " en el periodo";
+          else text += " · estable en el periodo";
+        }
+        var before = historyBestKg(item.id, function (d) { return d < start; });
+        if (max != null && before && max > before.kg) {
+          text += " · récord batido (antes " + formatKg(before.kg) + " kg)";
+        } else if (max != null && !before) {
+          text += " · primer registro de peso";
+        }
+        lines.push(text);
+      });
+    }
+
+    var feelCounts = { suelto: 0, justo: 0, limite: 0 };
+    var feelNoted = 0;
+    sessions.forEach(function (session) {
+      var feel = sanitizeFeel(session.feel);
+      if (!feel) return;
+      feelCounts[feel] += 1;
+      feelNoted += 1;
+    });
+    lines.push("");
+    lines.push("Sensaciones:");
+    if (!feelNoted) {
+      lines.push("- Sin sensaciones anotadas en este periodo.");
+    } else {
+      lines.push("- Suelto: " + feelCounts.suelto + " · Justo: " + feelCounts.justo + " · Al límite: " + feelCounts.limite);
+      if (feelNoted < sessions.length) {
+        lines.push("- Sin anotar: " + (sessions.length - feelNoted));
+      }
+    }
+
+    var alerts = [];
+    sessions.forEach(function (session) {
+      var shoulders = sanitizeShoulders(session.shoulders);
+      if (shoulders === "leve" || shoulders === "aviso") {
+        alerts.push("- " + formatShortDate(session.date) + ": " + shoulderLabel(shoulders));
+      }
+    });
+    lines.push("");
+    lines.push("Hombros:");
+    if (!alerts.length) lines.push("- Sin molestias ni avisos anotados.");
+    else alerts.forEach(function (line) { lines.push(line); });
+
+    var notes = [];
+    sessions.forEach(function (session) {
+      var note = sanitizeNote(session.note);
+      if (note) notes.push("- " + formatShortDate(session.date) + ": " + note);
+    });
+    lines.push("");
+    lines.push("Notas:");
+    if (!notes.length) lines.push("- Sin notas en este periodo.");
+    else notes.forEach(function (line) { lines.push(line); });
+
+    return lines.join("\n");
+  }
+
+  function copyPlainText(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "0";
+        area.style.left = "-9999px";
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        try { area.setSelectionRange(0, text.length); } catch (err) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (copyErr) { ok = false; }
+        area.remove();
+        resolve(!!ok);
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+  }
+
+  function onCopyMonthSummary() {
+    var root = document.getElementById("history");
+    if (!root) return;
+    var note = root.querySelector("[data-copy-note]");
+    var fallback = root.querySelector("[data-copy-fallback]");
+    var sessions = sessionsInLastDays(30);
+    if (!sessions.length) {
+      if (note) {
+        note.hidden = false;
+        note.textContent = "No hay entrenos guardados en los últimos 30 días.";
+      }
+      if (fallback) {
+        fallback.hidden = true;
+        fallback.value = "";
+      }
+      return;
+    }
+    var text = buildMonthSummary();
+    copyPlainText(text).then(function (ok) {
+      if (!note) return;
+      note.hidden = false;
+      if (ok) {
+        note.textContent = "Resumen de los últimos 30 días copiado. Pégalo en el chat de DorIAn.";
+        if (fallback) {
+          fallback.hidden = true;
+          fallback.value = "";
+        }
+        return;
+      }
+      note.textContent = "No se pudo copiar. Selecciona el texto y cópialo a mano.";
+      if (fallback) {
+        fallback.hidden = false;
+        fallback.value = text;
+        fallback.focus();
+        fallback.select();
+      }
+    });
+  }
+
   function onHistoryClick(event) {
+    var copyBtn = event.target.closest("[data-copy-month]");
+    if (copyBtn) {
+      onCopyMonthSummary();
+      return;
+    }
     var back = event.target.closest("[data-history-back]");
     if (back) {
       historyMode = "list";
