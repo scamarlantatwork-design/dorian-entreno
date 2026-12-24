@@ -926,6 +926,8 @@
     resize: vertical;
   }
 
+  .copy-fallback[hidden] { display: none; }
+
   .field-label {
     display: block;
     margin-top: 12px;
@@ -1653,16 +1655,16 @@
     paintChrome();
   }
 
-  function paintFeelButtons() {
-    var state = currentFeelFromPanel();
+  function paintFeelButtons(state) {
+    var next = state || currentFeelFromPanel();
     var feelButtons = panel.querySelectorAll("[data-feel]");
     for (var i = 0; i < feelButtons.length; i++) {
-      var feelOn = feelButtons[i].getAttribute("data-feel") === state.feel;
+      var feelOn = feelButtons[i].getAttribute("data-feel") === next.feel;
       feelButtons[i].setAttribute("aria-pressed", feelOn ? "true" : "false");
     }
     var shoulderButtons = panel.querySelectorAll("[data-shoulders]");
     for (var s = 0; s < shoulderButtons.length; s++) {
-      var shoulderOn = shoulderButtons[s].getAttribute("data-shoulders") === state.shoulders;
+      var shoulderOn = shoulderButtons[s].getAttribute("data-shoulders") === next.shoulders;
       shoulderButtons[s].setAttribute("aria-pressed", shoulderOn ? "true" : "false");
     }
   }
@@ -1672,7 +1674,7 @@
     if (kind === "feel") state.feel = state.feel === value ? "" : value;
     else state.shoulders = state.shoulders === value ? "" : value;
     writeFeel(selected, state);
-    paintFeelButtons();
+    paintFeelButtons(state);
     paintChrome();
   }
 
